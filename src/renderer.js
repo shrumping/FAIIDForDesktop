@@ -28,6 +28,8 @@
 
 import './index.css';
 // import './images';
+import Icon from './images/mosquitoIcon.jpg';
+import assets from "./assets.modules.css"
 
 const ping = async () => {
     const response = await window.electron.ping()
@@ -35,7 +37,7 @@ const ping = async () => {
 }
 
 const getImg = async () => {
-  const response = await window.electron.getImg('mosquitoSilhouette.jpg')
+  const response = await window.electron.getImg('mosquitoSilhouette.png')
   console.log(response)
   const image = document.getElementById('titleImg')
   image.src = response
@@ -113,3 +115,13 @@ const clearBtn = async () => {
 }
 
 ping()
+
+
+
+const titleImg = document.getElementById('titleImg')
+// titleImg.src = Icon;
+titleImg.className = assets.mosImg;
+
+const btn = document.createElement('button');
+btn.className = assets.primaryButton;
+btn.innerText = 'Click';
