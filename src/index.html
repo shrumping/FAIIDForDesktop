@@ -2,11 +2,22 @@
 <html>
   <head>
     <meta charset="UTF-8" />
-    <title>Hello World!</title>
+    <title>FAIID</title>
 
   </head>
   <body>
-    <h1>💖 Hello World!</h1>
-    <p>Welcome to your Electron application.</p>
+    <h1><img id="titleImg" alt="mosquitoSilhouette " style="float:left">
+    Welcome to Project FAIID</h1>
+    <p>TODO: add project description</p>
+    <h2>Instructions</h2>
+    <p>TODO: add instructions</p>
+    <!-- <img src="images/mosquitoSilhouette.jpg" alt="mosquitoSilhouette " style="float:left"> -->
   </body>
+  <label id="drop-zone">
+    Drop files here
+    <input type="file" id="file-input" multiple accept="image/*" />
+  </label>
+  <ul id="preview"></ul>
+  <button id="clr-btn" onclick="clearBtn()">Clear</button>
+  <script src="./renderer.js" defer></script>
 </html>
