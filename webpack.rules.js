@@ -20,6 +20,10 @@ module.exports = [
     test: /\.(png|svg|jpg|jpeg|gif)$/i,
     type: 'asset/resource',
   },
+  {
+    test: /\.(mp3|wav|ogg|m4a|aac|flac)$/i,
+    type: 'asset/resource',
+  }
   // Put your webpack loader rules in this array.  This is where you would put
   // your ts-loader configuration for instance:
   /**

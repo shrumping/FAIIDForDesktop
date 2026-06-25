@@ -36,8 +36,8 @@ const ping = async () => {
     console.log(response)
 }
 
-const getImg = async () => {
-  const response = await window.electron.getImg('mosquitoSilhouette.png')
+const getImg = async (filePath) => {
+  const response = await window.electron.getImg(filePath)
   console.log(response)
   const image = document.getElementById('titleImg')
   image.src = response
@@ -58,7 +58,7 @@ dropZone.addEventListener("dragover", (e) => {
   )
   if (fileItems.length > 0) {
     e.preventDefault();
-    if (fileItems.some((item) => item.type.startsWith("image/"))) {
+    if (fileItems.some((item) => item.type.startsWith("audio/"))) {
       e.dataTransfer.dropEffect = "copy"
     } else {
       e.dataTransfer.dropEffect = "none"
@@ -80,14 +80,14 @@ window.addEventListener("dragover", (e) => {
 
 const preview = document.getElementById("preview")
 
-function displayImages(files) {
+function displayNames(files) {
   for (const file of files) {
-    if (file.type.startsWith("image/")) {
+    if (file.type.startsWith("audio/")) {
       const li = document.createElement("li")
-      const img = document.createElement("img")
-      img.src = URL.createObjectURL(file)
-      img.alt = file.name
-      li.appendChild(img)
+      const ad = document.createElement("audio")
+      ad.src = URL.createObjectURL(file)
+      ad.alt = file.name
+      li.appendChild(ad)
       li.appendChild(document.createTextNode(file.name))
       preview.appendChild(li)
     }
@@ -99,29 +99,24 @@ function dropHandler(ev) {
   const files = [...ev.dataTransfer.items]
     .map((item) => item.getAsFile())
     .filter((file) => file)
-  displayImages(files)
+  displayNames(files)
 }
 
 const fileInput = document.getElementById("file-input")
 fileInput.addEventListener("change", (e) => {
-  displayImages(e.target.files)
+  displayNames(e.target.files)
 })
 
-const clearBtn = async () => {
-  for (const img of preview.querySelectorAll("img")) {
-    URL.revokeObjectURL(img.src)
+const clrBtn = document.getElementById('clr-btn');
+clrBtn.addEventListener('click', () => {
+  for (const ad of preview.querySelectorAll("audio")) {
+    URL.revokeObjectURL(ad.src);
   }
-  preview.textContent = ""
-}
+  preview.textContent = "";
+})
 
 ping()
-
-
 
 const titleImg = document.getElementById('titleImg')
 // titleImg.src = Icon;
 titleImg.className = assets.mosImg;
-
-const btn = document.createElement('button');
-btn.className = assets.primaryButton;
-btn.innerText = 'Click';

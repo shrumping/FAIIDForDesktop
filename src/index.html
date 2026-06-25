@@ -3,21 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <title>FAIID</title>
-    <!-- <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline';" /> -->
+    <meta http-equiv="Content-Security-Policy" content=" media-src 'self' blob:; script-src 'self' 'unsafe-eval';" />
+    
   </head>
   <body>
-    <h1><img id="titleImg" alt="mosquitoSilhouette " style="float:left;width:80px;height:80px">
+    <h1><img id="titleImg">
     Welcome to Project FAIID</h1>
     <p>TODO: add project description</p>
     <h2>Instructions</h2>
     <p>TODO: add instructions</p>
-    <!-- <img src="images/mosquitoSilhouette.jpg" alt="mosquitoSilhouette " style="float:left"> -->
+    <label id="drop-zone">
+      Drop files here
+      <input type="file" id="file-input" multiple accept="audio/*" />
+    </label>
+    <ul id="preview"></ul>
+    <button id="clr-btn">Clear</button>
   </body>
-  <label id="drop-zone">
-    Drop files here
-    <input type="file" id="file-input" multiple accept="image/*" />
-  </label>
-  <ul id="preview"></ul>
-  <button id="clr-btn" onclick="clearBtn()">Clear</button>
-  <script src="./renderer.js" defer></script>
 </html>
